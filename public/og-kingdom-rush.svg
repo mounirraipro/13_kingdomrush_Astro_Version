@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Kingdom Rush online tower defense">
+  <rect width="1200" height="630" fill="#10251a"/>
+  <path d="M0 470c160-70 306-72 438-8s269 66 411 2 260-70 351-20v186H0z" fill="#1f5a38"/>
+  <path d="M112 412c110-88 231-132 363-132h198c184 0 325 54 423 162" fill="none" stroke="#d6a543" stroke-width="34" stroke-linecap="round"/>
+  <g transform="translate(760 126)">
+    <path d="M0 104h204v250H0z" fill="#d6a543"/>
+    <path d="M18 42h54v70H18zm114 0h54v70h-54zM78 0h48v112H78z" fill="#f4cf66"/>
+    <path d="M55 204h94v150H55z" fill="#193623"/>
+    <path d="M0 354h204" stroke="#f8e4a1" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(94 120)">
+    <text x="0" y="82" fill="#f8e4a1" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="800">Kingdom Rush</text>
+    <text x="0" y="145" fill="#e9f3df" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">Play free tower defense online</text>
+    <text x="0" y="207" fill="#c7d9c7" font-family="Arial, Helvetica, sans-serif" font-size="27">Build towers, upgrade chokepoints, and stop every wave.</text>
+  </g>
+</svg>

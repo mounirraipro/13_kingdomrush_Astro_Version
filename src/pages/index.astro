@@ -1,0 +1,226 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { articles } from "@/data/articles";
+import { howToPlaySteps } from "@/data/gameData";
+import { externalGames, mainPlaygamaGame } from "@/data/externalGames";
+import { siteConfig } from "@/data/siteConfig";
+
+const recentPosts = articles.slice(0, 3);
+const relatedLeft = externalGames.slice(0, 4);
+const relatedRight = externalGames.slice(4, 8);
+
+const faqItems = [
+  ["What is Kingdom Rush?", "Kingdom Rush is a free browser site featuring Kingdom Rush Tower Defense TD from Playgama as the main playable iframe."],
+  ["Is Kingdom Rush free?", "Yes. You can play from the browser with no download, no account, and no payment."],
+  ["What controls does it use?", "Use mouse or pointer controls on desktop and touch controls inside the embedded game frame on mobile."],
+  ["Why are related games shown around the iframe?", "They keep players close to real Playgama tower-defense and lane-defense games instead of generic placeholder cards."],
+];
+
+const homeStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: siteConfig.name,
+    alternateName: ["Kingdom Rush Online", mainPlaygamaGame.title, "Tower Defense Online"],
+    url: `${siteConfig.siteUrl}/`,
+    image: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).href,
+    description: siteConfig.description,
+    applicationCategory: "Game",
+    gamePlatform: ["Web browser", "Desktop", "Mobile", "Tablet"],
+    genre: ["Tower defense", "Strategy", "Kingdom defense"],
+    operatingSystem: "Any modern browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.publisherName,
+      url: siteConfig.siteUrl,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description} structuredData={homeStructuredData}>
+  <section class="hero-play">
+    <div class="home-game-lobby">
+      <div class="game-bento-grid game-bento-grid-side" aria-label="Related Playgama tower defense games">
+        {relatedLeft.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={`/games/${game.slug}/`}>
+            <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="640" height="360" loading={index === 0 ? "eager" : "lazy"} />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="hero-game">
+        <iframe src="/game/index.html" title="Play Kingdom Rush" loading="eager" allow="autoplay; fullscreen *" allowfullscreen></iframe>
+      </div>
+      <div class="game-bento-grid game-bento-grid-side" aria-label="More Playgama defense games">
+        {relatedRight.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={`/games/${game.slug}/`}>
+            <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-copy-main">
+        <h1>Kingdom Rush</h1>
+        <p>Play a Playgama tower-defense game in your browser. Build along the road, upgrade the strongest positions, and stop enemy waves before they reach the gate.</p>
+        <a class="text-link hero-note" href="/how-to-play/">Learn the rules</a>
+      </div>
+      <div class="hero-play-panel">
+        <div class="hero-panel-top">
+          <span>Ready in browser</span>
+          <strong>Defend the road.</strong>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Full Screen</a>
+          <a class="secondary-action" href="/games/">More Games</a>
+        </div>
+        <dl class="stat-row">
+          <div><dt>0</dt><dd>Downloads</dd></div>
+          <div><dt>8</dt><dd>Related picks</dd></div>
+          <div><dt>100%</dt><dd>Browser play</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-search-intent">
+    <div class="home-section-head split-head">
+      <div>
+        <h2>Read the path before you build.</h2>
+      </div>
+      <p>The defense loop stays tactical because every tower position, upgrade, and exit backup changes how the next wave plays out.</p>
+    </div>
+    <div class="process-strip">
+      {howToPlaySteps.map((step, index) => (
+        <article>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section home-authority">
+    <div class="authority-panel">
+      <div class="home-section-head">
+        <h3>A focused tower-defense loop.</h3>
+        <p>
+          Keep <a class="site-identity-link" href="/"><strong>kingdomrush.online</strong></a> as your fast route back to a free defense round, then use the guides to improve placement and upgrade timing.
+        </p>
+      </div>
+      <div class="authority-links" aria-label="Helpful Kingdom Rush routes">
+        <a href="/play/">
+          <span>Play</span>
+          <strong>Open the game</strong>
+          <small>Launch the centered Playgama game frame.</small>
+        </a>
+        <a href="/game-mechanics/">
+          <span>Mechanics</span>
+          <strong>Understand the loop</strong>
+          <small>Learn how routes, towers, waves, and upgrades shape each run.</small>
+        </a>
+        <a href="/strategy/">
+          <span>Strategy</span>
+          <strong>Defend cleaner</strong>
+          <small>Use stronger chokepoints and fewer wasted upgrades.</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-blog">
+    <div class="blog-editorial">
+      <div class="home-section-head">
+        <h3>Guides for stronger waves.</h3>
+        <p>Short reads for tower placement, chokepoints, upgrade timing, and related Playgama defense games.</p>
+        <a class="text-link" href="/blog/">Browse all articles</a>
+      </div>
+      <div class="blog-board">
+        {recentPosts[0] && (
+          <a class="editorial-card editorial-card-featured" href={`/blog/${recentPosts[0].slug}/`}>
+            <span>{recentPosts[0].category}</span>
+            <h3>{recentPosts[0].title}</h3>
+            <p>{recentPosts[0].description}</p>
+            <small>{recentPosts[0].readTime}</small>
+          </a>
+        )}
+        <div class="article-rail">
+          {recentPosts.slice(1).map((post) => (
+            <a class="editorial-card editorial-card-row" href={`/blog/${post.slug}/`}>
+              <span>{post.category}</span>
+              <h3>{post.title}</h3>
+              <small>{post.readTime}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-faq">
+    <div class="faq-layout">
+      <div class="faq-cardlet">
+        <h3>Quick answers.</h3>
+        <p>Need the short version before playing?</p>
+      </div>
+      <div class="faq-list" data-faq-list>
+        {faqItems.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <div>
+      <h3>Ready to hold the next wave?</h3>
+      <p>Open the game, study the first road, and build your strongest defense line.</p>
+    </div>
+    <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Kingdom Rush</a>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll("[data-faq-list]").forEach((list) => {
+        list.querySelectorAll("details").forEach((item) => {
+          item.addEventListener("toggle", () => {
+            if (!item.open) return;
+            list.querySelectorAll("details[open]").forEach((other) => {
+              if (other !== item) other.open = false;
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

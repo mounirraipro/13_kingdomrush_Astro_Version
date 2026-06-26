@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kingdom Rush icon">
+  <rect width="64" height="64" rx="14" fill="#10251a"/>
+  <path d="M16 24h32v27H16z" fill="#d6a543"/>
+  <path d="M18 18h8v7h-8zm20 0h8v7h-8zm-10-5h8v12h-8z" fill="#f4cf66"/>
+  <path d="M23 34h18v17H23z" fill="#1e3a2a"/>
+  <path d="M29 34h6v17h-6z" fill="#2f6f43"/>
+  <path d="M14 51h36" stroke="#f8e4a1" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22 28h4m12 0h4" stroke="#10251a" stroke-width="3" stroke-linecap="round"/>
+</svg>

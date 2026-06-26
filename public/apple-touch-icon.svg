@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Kingdom Rush apple touch icon">
+  <rect width="180" height="180" rx="40" fill="#10251a"/>
+  <path d="M42 66h96v76H42z" fill="#d6a543"/>
+  <path d="M48 48h24v22H48zm60 0h24v22h-24zM78 32h24v38H78z" fill="#f4cf66"/>
+  <path d="M66 94h48v48H66z" fill="#1e3a2a"/>
+  <path d="M82 94h16v48H82z" fill="#2f6f43"/>
+  <path d="M36 142h108" stroke="#f8e4a1" stroke-width="12" stroke-linecap="round"/>
+  <path d="M62 78h12m32 0h12" stroke="#10251a" stroke-width="9" stroke-linecap="round"/>
+</svg>
